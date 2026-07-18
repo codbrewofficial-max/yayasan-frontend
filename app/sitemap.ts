@@ -17,6 +17,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/kontak`, lastModified: new Date() },
   ];
 
+  // Halaman pitching otomatis hanya untuk mode demo (isPaid === false).
+  if (!getSiteConfig().isPaid) {
+    staticRoutes.push({
+      url: `${baseUrl}/kenapa-pakai-website-ini`,
+      lastModified: new Date(),
+    });
+  }
+
   const programRoutes = programs.map((p) => ({
     url: `${baseUrl}/program/${p.slug}`,
     lastModified: new Date(),

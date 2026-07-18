@@ -20,6 +20,6 @@ mendokumentasikannya secara terbuka.
 
 ## Catatan
 
-- `isPaid: false` → situs belum dilunasi: robots `noindex, nofollow` dan watermark
+- `isPaid: true` → situs belum dilunasi: robots `noindex, nofollow` dan watermark
   penuh tampil di konten + gambar.
 - `isPaid: true` → situs lunas: robots `index, follow` dan watermark hanya di footer.

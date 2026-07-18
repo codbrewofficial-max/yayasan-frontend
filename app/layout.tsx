@@ -59,7 +59,7 @@ export default async function RootLayout({
       <body>
         <GtmNoScript />
         <div className="flex min-h-screen flex-col">
-          <Header siteName={config.site_name} />
+          <Header siteName={config.site_name} isPaid={config.isPaid} />
           <main className="flex-1">{children}</main>
           <Footer
             siteName={config.site_name}

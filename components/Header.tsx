@@ -20,7 +20,13 @@ const NAV_ITEMS: NavItem[] = [
 
 const CTA = { href: "/kontribusi", label: "Cara Berkontribusi" };
 
-export default function Header({ siteName }: { siteName: string }) {
+export default function Header({
+  siteName,
+  isPaid,
+}: {
+  siteName: string;
+  isPaid: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
@@ -104,6 +110,24 @@ export default function Header({ siteName }: { siteName: string }) {
               {item.label}
             </Link>
           ))}
+          {!isPaid && (
+            <Link
+              key="/kenapa-pakai-website-ini"
+              href="/kenapa-pakai-website-ini"
+              onClick={() => setOpen(false)}
+              className={
+                "flex min-h-[44px] items-center rounded-md px-3 py-3 text-base font-medium transition " +
+                (isActive("/kenapa-pakai-website-ini")
+                  ? "bg-accent-50 text-accent-500"
+                  : "text-accent-500 hover:bg-accent-50")
+              }
+              aria-current={
+                isActive("/kenapa-pakai-website-ini") ? "page" : undefined
+              }
+            >
+              Kenapa Web Ini?
+            </Link>
+          )}
         </nav>
         <div className="shrink-0 border-t border-surface-line p-4">
           <Link
@@ -145,6 +169,23 @@ export default function Header({ siteName }: { siteName: string }) {
               {item.label}
             </Link>
           ))}
+          {!isPaid && (
+            <Link
+              key="/kenapa-pakai-website-ini"
+              href="/kenapa-pakai-website-ini"
+              className={
+                "rounded-md px-3 py-2 text-sm font-medium transition min-h-[44px] inline-flex items-center " +
+                (isActive("/kenapa-pakai-website-ini")
+                  ? "text-accent-500 bg-accent-50"
+                  : "text-accent-500 hover:bg-accent-50")
+              }
+              aria-current={
+                isActive("/kenapa-pakai-website-ini") ? "page" : undefined
+              }
+            >
+              Kenapa Web Ini?
+            </Link>
+          )}
           <Link href={CTA.href} className="btn-accent ml-2 min-h-[44px]">
             {CTA.label}
           </Link>
