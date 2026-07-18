@@ -1,20 +1,22 @@
 ---
-site_name: "Nama Situs Anda"
+site_name: "Yayasan Lentera Harapan Bersama"
 wa_number: "6281234567890"
-address: "Alamat usaha Anda, Kota"
-business_hours: "Senin - Sabtu, 09:00 - 17:00"
+email: "info@lenteraharapanbersama.or.id"
+address: "Jl. KH. Hasyim Ashari No. 24, Bandung, Jawa Barat"
+business_hours: "Senin - Jumat, 09:00 - 16:00"
 isPaid: false
 value_props:
-  - "Layanan ramah & profesional"
-  - "Harga transparan tanpa biaya tersembunyi"
-  - "Respons cepat via WhatsApp"
+  - "Laporan tahunan transparan untuk setiap dana yang dikelola"
+  - "Struktur kepengurusan jelas & dapat dipertanggungjawabkan"
+  - "Setiap program didampingi hingga dampak nyata tersampaikan"
 ---
 
-# Tentang Situs Ini
+# Tentang Yayasan Lentera Harapan Bersama
 
-Isi deskripsi umum situs di sini. File ini adalah konfigurasi generik yang akan
-diganti setiap kali repo ini di-clone untuk klien baru. Jangan hardcode konten
-spesifik jenis usaha di dalam komponen — ubah file ini saja.
+Yayasan Lentera Harapan Bersama adalah lembaga nirlaba yang fokus pada
+pendidikan, kemanusiaan, lingkungan, dan kesehatan masyarakat marginal. Kami
+menghubungkan kebaikan donatur dengan dampak nyata di lapangan — dan
+mendokumentasikannya secara terbuka.
 
 ## Catatan
 

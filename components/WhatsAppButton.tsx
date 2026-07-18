@@ -5,6 +5,7 @@ interface WhatsAppButtonProps {
   message: string;
   label?: string;
   className?: string;
+  context?: "umum" | "detail-program" | "kontribusi";
 }
 
 export default function WhatsAppButton({
@@ -12,15 +13,23 @@ export default function WhatsAppButton({
   message,
   label = "Hubungi via WhatsApp",
   className,
+  context = "umum",
 }: WhatsAppButtonProps) {
-  const href = buildWaLink(waNumber, message);
+  const prefix =
+    context === "detail-program"
+      ? "Halo, saya tertarik dengan program ini dan ingin bertanya lebih lanjut. "
+      : context === "kontribusi"
+        ? "Halo, saya ingin berkontribusi untuk yayasan. "
+        : "";
+
+  const href = buildWaLink(waNumber, prefix + message);
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
       className={
-        "inline-flex items-center justify-center gap-2 rounded-md bg-green-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-green-700 " +
+        "inline-flex items-center justify-center gap-2 rounded-md bg-green-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-green-700 " +
         (className ?? "")
       }
     >

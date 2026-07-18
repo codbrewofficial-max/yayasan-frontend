@@ -10,11 +10,15 @@ import { getSiteConfig } from "@/lib/data";
 export async function generateMetadata(): Promise<Metadata> {
   const { isPaid, site_name } = getSiteConfig();
   return {
+    metadataBase: new URL(
+      process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com"
+    ),
     title: {
       default: site_name,
       template: `%s · ${site_name}`,
     },
-    description: "Template website generik dari Lentera Pasar.",
+    description:
+      "Yayasan Lentera Harapan Bersama — mengelola kebaikan Anda dengan transparansi penuh melalui program pendidikan, sosial, lingkungan, dan kesehatan.",
     robots: {
       index: isPaid,
       follow: isPaid,
@@ -33,11 +37,21 @@ export default async function RootLayout({
   return (
     <html lang="id">
       <head>
-        <title>{meta.title as string}</title>
+        <title>{config.site_name}</title>
         <meta name="description" content={meta.description as string} />
         <meta
           name="robots"
           content={config.isPaid ? "index, follow" : "noindex, nofollow"}
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
         />
         <GtmScript />
         <Ga4Script />
@@ -51,6 +65,8 @@ export default async function RootLayout({
             siteName={config.site_name}
             address={config.address}
             businessHours={config.business_hours}
+            waNumber={config.wa_number}
+            email={config.email}
             isPaid={config.isPaid}
           />
         </div>
